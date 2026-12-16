@@ -10,11 +10,19 @@ local Progress = require('progress')
 local profilePath = mq.configDir..'/pegworks.lua'
 
 local function loadProfile()
-    local saved
-    local chunk = loadfile(profilePath)
-    if chunk then
-        local ok, value = pcall(chunk)
-        if ok then saved = value end
+    local chunk, reason = loadfile(profilePath)
+    if not chunk then
+        -- Current Hailstone validates the returned data before it gives us a chunk.
+        -- A rejected profile must not be overwritten by the next autosave.
+        local hasFiles, files = pcall(require, 'lfs')
+        if hasFiles and files.attributes(profilePath) then
+            error('Cannot read Pegworks progress. Keeping the existing file. '..tostring(reason))
+        end
+        return Progress.load(Game)
+    end
+    local ok, saved = pcall(chunk)
+    if not ok or type(saved) ~= 'table' then
+        error('Invalid Pegworks progress. Keeping the existing file.')
     end
     return Progress.load(Game, saved)
 end

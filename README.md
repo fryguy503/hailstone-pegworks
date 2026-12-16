@@ -12,7 +12,7 @@ Play 13 original boards in Standard, Precision, or Practice mode. The **Boards**
 
 The dotted guide shows the initial flight. Aim at an exposed upper-edge peg to see the arc that reaches it.
 
-If you already have the add-on, update it from its installed entry in Add-ons. Managed installs retain their saved records in `scripts/config/pegworks/pegworks.lua`.
+If you already have the add-on, update it from its installed entry in Add-ons. Managed installs retain their saved records in `scripts/config/pegworks/pegworks.lua`. On current Hailstone, if the client rejects that file, Pegworks stops before autosave. Back up the file before restoring a known good copy.
 
 When upgrading to Hailstone's `scripts/lua/` layout, check for `scripts/config/pegworks.lua` if you previously ran a manually installed copy with full script permissions. With Hailstone closed, copy that file to `scripts/config/pegworks/pegworks.lua` if the destination file doesn't already exist.
 
@@ -49,7 +49,8 @@ lua tests/game_test.lua
 lua tests/progress_test.lua
 lua tests/duel_test.lua
 lua tests/score_chat_test.lua
-python tools/package.py --hailstone ../hailstone-client --version 1.1.4
+lua tests/host_test.lua
+python tools/package.py --hailstone ../hailstone-client --version 1.1.5
 ```
 
 The package command stages the runtime Lua files and license, then runs Hailstone's packager. Upload `dist/hailstone-addon.txt` and the ZIP it names to the same GitHub release. Hailstone picks up a regular published release when players install by repository name.
